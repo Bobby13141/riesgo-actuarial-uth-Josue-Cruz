@@ -26,9 +26,10 @@ def cargar_base():
 modelo, metadata = cargar_modelo()
 df = cargar_base()
 
-mapa = {int(k): v for k, v in metadata['mapa_riesgo'].items()}
+mapa_raw = metadata['kmeans']['mapa_riesgo'] if 'kmeans' in metadata else metadata['mapa_riesgo']
+mapa = {int(k): v for k, v in mapa_raw.items()}
 
-st.caption(metadata['nombre_modelo'])
+st.caption(metadata.get('proyecto', 'K-means + SVM para riesgo actuarial'))
 
 with st.form('datos'):
 
